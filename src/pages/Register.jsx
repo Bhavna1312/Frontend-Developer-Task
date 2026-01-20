@@ -1,6 +1,26 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 export default function Register() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleRegister = async () => {
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    } catch (err) {
+      alert("Registration failed");
+    }
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="bg-white p-6 rounded-lg shadow-md w-96">
@@ -11,22 +31,31 @@ export default function Register() {
         <input
           type="text"
           placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
           className="w-full p-2 mb-3 border rounded focus:outline-none focus:ring-2 focus:ring-green-400"
         />
 
         <input
           type="email"
           placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           className="w-full p-2 mb-3 border rounded focus:outline-none focus:ring-2 focus:ring-green-400"
         />
 
         <input
           type="password"
           placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           className="w-full p-2 mb-4 border rounded focus:outline-none focus:ring-2 focus:ring-green-400"
         />
 
-        <button className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">
+        <button
+          onClick={handleRegister}
+          className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
+        >
           Register
         </button>
 
@@ -40,4 +69,3 @@ export default function Register() {
     </div>
   );
 }
-
